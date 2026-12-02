@@ -74,8 +74,9 @@ const AllocationsDAO = function(db){
                 }
                 throw `The user supplied threshold: ${parsedThreshold} was not valid.`;
                 */
+                const parsedThreshold = parseInt(threshold, 10);
                 return {
-                    $where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`
+                    $where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`
                 };
             }
             return {
